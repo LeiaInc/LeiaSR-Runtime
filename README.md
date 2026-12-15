@@ -24,7 +24,29 @@ marked as a pre-release (preview).
 The Windows installer is Authenticode-signed by **Leia, Inc.** Check every download against the
 release's `SHA256SUMS`.
 
-Install silently with `LeiaSR-Runtime-<version>-win64.exe /S`. Installing over an earlier
+### Verify a Linux download
+
+From 1.40, each `.deb` comes with a signature file (`.deb.asc`). Download
+[`leiasr-release-signing-pubkey.asc`](leiasr-release-signing-pubkey.asc) from this repository, then run:
+
+```bash
+gpg --import leiasr-release-signing-pubkey.asc
+gpg --verify <file>.deb.asc <file>.deb
+```
+
+It must say "Good signature" and show this fingerprint:
+
+```
+E387 8BA0 7D39 AE12 0C36  2A88 0C7A 5DDC F869 C5B9
+```
+
+`gpg` also warns that the key is not certified with a trusted signature. That is expected.
+If the signature is bad or the fingerprint is different, do not install the file, and contact
+help@leiainc.com.
+
+### Install
+
+Install silently on Windows with `LeiaSR-Runtime-<version>-win64.exe /S`. Installing over an earlier
 LeiaSR runtime, including 1.34.x installed by a display manufacturer, upgrades it in place, and
 applications built on older SDKs keep working.
 
